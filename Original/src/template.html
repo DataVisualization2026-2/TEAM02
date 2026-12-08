@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E2A33">
+<meta name="description" content="해역 하나를 고르면 수온·해조·성게·수질이 그 바다의 물기둥 단면과 그래프로 바뀌는 바다숲 대시보드.">
+<title>바다숲 · 연안 암반 갯녹음 대시보드</title>
+<style>
+@@include style.css
+</style>
+</head>
+<body class="booting">
+<div class="app">
+  <header class="topbar">
+    <div class="wordmark"><h1><a href="#" id="home" title="맨 위로">바다숲</a></h1><span>연안 암반 갯녹음 대시보드</span></div>
+    <div class="seas">
+      <span class="seas-label" id="seas-label">해역</span>
+      <div class="seg" role="radiogroup" aria-labelledby="seas-label" id="seg"></div>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <section class="plate-box hero" aria-labelledby="tank-title">
+      <div class="tank-head">
+            <p class="lede-q"><b>갯녹음</b>(바다 사막화)은 바위를 덮던 해조가 사라지고 석회조류만 남는 현상이다. 해조가 바위를 얼마나 덮었는지(결과)와 그 원인 후보 셋(수온·성게·수질)을 네 해역에서 살폈다.</p>
+            <h2 id="tank-title"></h2>
+          </div>
+      <section class="where" aria-label="해역 고르기">
+          <div class="map" id="map"></div>
+          <p class="sr-only" aria-live="polite" id="sea-live"></p>
+          <p class="sr-only" aria-live="polite" id="site-live"></p>
+          <p class="sr-only" aria-live="polite" id="yr-live"></p>
+        </section>
+      <div class="years" id="years">
+        <div class="yr-slide">
+          <label class="yr-label" for="yr">연도</label>
+          <div class="yr-track"><input type="range" id="yr" min="0" step="1" value="0"><div class="yr-ticks" id="yr-ticks"></div></div>
+        </div>
+        <div class="yr-layer">
+          <span class="yr-label" id="layer-label">점</span>
+          <div class="seg-sm" role="radiogroup" aria-labelledby="layer-label" id="layer"></div>
+        </div>
+      </div>
+      <div class="hero-tank">
+          <div class="tank-svg" id="tank"></div>
+          <div class="tank-legend">
+            <span class="key"><i style="background:var(--brown)"></i><i style="background:var(--red)"></i><i style="background:var(--green)"></i>해조</span>
+            <span class="key"><i style="background:var(--cca)"></i>석회조류</span>
+            <span class="key"><i style="background:var(--urchin);border-radius:50%"></i>성게</span>
+            <span class="key">빛 깊이 <svg viewBox="0 0 26 14" aria-hidden="true" focusable="false"><rect width="26" height="14" rx="3" style="fill:var(--water-mid)"/><line x1="3" x2="23" y1="7" y2="7" stroke="#FFF6C9" stroke-width="2.5"/></svg>2016–25 <svg viewBox="0 0 26 14" aria-hidden="true" focusable="false"><rect width="26" height="14" rx="3" style="fill:var(--water-mid)"/><line x1="3" x2="23" y1="7" y2="7" stroke="#FFF6C9" stroke-width="2" stroke-dasharray="4 3"/></svg>1966–75</span>
+          </div>
+          <div class="label-plate tank-plate"><span><b>자료</b> 종합조사 해조·성게, KODC 수온·투명도</span><span><b>기간</b> 2017–23 평균 · 1962–2025</span></div>
+      </div>
+      <nav class="strands" aria-label="보고서의 네 질문 바로 가기">
+          <a class="strand" href="#s-sst" data-go="s-sst"><span class="strand-name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 15.2V5a2.5 2.5 0 0 1 5 0v10.2a4.6 4.6 0 1 1-5 0Z" fill="#FFFFFF" style="stroke:var(--ink-2)" stroke-width="1.6"/><rect x="11" y="7.5" width="2" height="9" rx="1" style="fill:var(--warm)"/><circle cx="12" cy="18.8" r="2.9" style="fill:var(--warm)"/></svg>바다</span><span class="strand-big" id="r1-big"></span><span class="strand-claim" id="r1-h"></span><span class="strand-go"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="strand" href="#s-pair" data-go="s-pair"><span class="strand-name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22.5C12.4 17 11.2 11 12 3" fill="none" style="stroke:var(--brown)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 18C7.5 17.4 5 13.6 5.6 10.2 9 11 11.2 14 12 18Z" style="fill:var(--brown)"/><path d="M12 13.2C16.4 12.6 18.8 9 18.2 5.6 14.8 6.4 12.6 9.4 12 13.2Z" style="fill:var(--red)"/><path d="M12 8.2C9.4 7.6 8 5 8.6 2.4 10.8 3 12 5.2 12 8.2Z" style="fill:var(--green)"/><path d="M4.5 22.5h15" style="stroke:var(--rock)" stroke-width="1.6" stroke-linecap="round"/></svg>해조</span><span class="strand-big" id="r2-big"></span><span class="strand-claim" id="r2-h"></span><span class="strand-go"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="strand" href="#s-ubox" data-go="s-ubox"><span class="strand-name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.0 13.0L22.0 13.0M16.5 15.2L21.0 17.3M15.1 16.9L18.2 20.8M13.1 17.9L14.2 22.7M10.9 17.9L9.8 22.7M8.9 16.9L5.8 20.8M7.5 15.2L3.0 17.3M7.0 13.0L2.0 13.0M7.5 10.8L3.0 8.7M8.9 9.1L5.8 5.2M10.9 8.1L9.8 3.3M13.1 8.1L14.2 3.3M15.1 9.1L18.2 5.2M16.5 10.8L21.0 8.7" fill="none" style="stroke:var(--urchin)" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="13" r="5.6" style="fill:var(--urchin)"/></svg>성게</span><span class="strand-big" id="r3-big"></span><span class="strand-claim" id="r3-h"></span><span class="strand-go"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="strand" href="#s-benthos" data-go="s-benthos"><span class="strand-name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12.6" r="8.6" fill="#FFFFFF" style="stroke:var(--ink-2)" stroke-width="1.6"/><path d="M11.4 12.6a1.8 1.8 0 0 1 3.6 0 3.6 3.6 0 0 1-7.2 0 5.4 5.4 0 0 1 10.8 0" fill="none" style="stroke:var(--brown)" stroke-width="1.6" stroke-linecap="round"/></svg>잃는 것</span><span class="strand-big" id="r4-big"></span><span class="strand-claim" id="r4-h"></span><span class="strand-go"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </nav>
+    </section>
+    <div class="details">
+      <header class="chapter" id="ch-env"><h2>바다는 얼마나 변했는가</h2><p>수온은 배로 60여 년 잰 값을 위성으로 다시 확인하고 해양열파와 물이 얼마나 탁해졌는지 본다.</p></header>
+      <article class="plate-box detail" id="s-sst" aria-labelledby="p1-h" tabindex="-1">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 15.2V5a2.5 2.5 0 0 1 5 0v10.2a4.6 4.6 0 1 1-5 0Z" fill="#FFFFFF" style="stroke:var(--ink-2)" stroke-width="1.6"/><rect x="11" y="7.5" width="2" height="9" rx="1" style="fill:var(--warm)"/><circle cx="12" cy="18.8" r="2.9" style="fill:var(--warm)"/></svg>수온 <span class="role">· 원인 후보</span></p><div class="big" id="p1-big"></div><h3 id="p1-h"></h3><p id="p1-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> KODC 정선해양조사</span><span><b>기간</b> 1962–2025</span><span id="p1-n"></span><span><b>방법</b> 지점·달별 평년과의 차이</span></div>
+        </div>
+        <div class="chart" id="c-sst"></div>
+      </article>
+      <article class="plate-box detail" id="s-sat" aria-labelledby="sat-h">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 15.2V5a2.5 2.5 0 0 1 5 0v10.2a4.6 4.6 0 1 1-5 0Z" fill="#FFFFFF" style="stroke:var(--ink-2)" stroke-width="1.6"/><rect x="11" y="7.5" width="2" height="9" rx="1" style="fill:var(--warm)"/><circle cx="12" cy="18.8" r="2.9" style="fill:var(--warm)"/></svg>수온 <span class="role">· 위성으로 다시 보기</span></p><div class="big" id="sat-big"></div><h3 id="sat-h"></h3><p id="sat-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> KODC 정선해양조사 · NOAA OISST 위성 수온</span><span><b>기간</b> 1983–2023</span><span><b>n</b> 해역마다 41년</span><span><b>방법</b> 연평균의 10년당 기울기</span></div>
+        </div>
+        <div class="chart" id="c-sat"></div>
+      </article>
+      <article class="plate-box detail" id="s-mhwx" aria-labelledby="mhwx-h">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 15.2V5a2.5 2.5 0 0 1 5 0v10.2a4.6 4.6 0 1 1-5 0Z" fill="#FFFFFF" style="stroke:var(--ink-2)" stroke-width="1.6"/><rect x="11" y="7.5" width="2" height="9" rx="1" style="fill:var(--warm)"/><circle cx="12" cy="18.8" r="2.9" style="fill:var(--warm)"/></svg>수온 <span class="role">· 해양열파를 세는 법</span></p><div class="big" id="mhwx-big"></div><h3 id="mhwx-h"></h3><p id="mhwx-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> NOAA OISST 위성 수온</span><span><b>기간</b> 2023 (기준 1983–2012)</span><span><b>n</b> 여수 금오도 지점에서 13 km 떨어진 위성 칸 하나</span><span><b>방법</b> Hobday 외 2016</span></div>
+        </div>
+        <div class="chart" id="c-mhwx"></div>
+      </article>
+      <article class="plate-box detail" id="s-mhw" aria-labelledby="mhw-h">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 15.2V5a2.5 2.5 0 0 1 5 0v10.2a4.6 4.6 0 1 1-5 0Z" fill="#FFFFFF" style="stroke:var(--ink-2)" stroke-width="1.6"/><rect x="11" y="7.5" width="2" height="9" rx="1" style="fill:var(--warm)"/><circle cx="12" cy="18.8" r="2.9" style="fill:var(--warm)"/></svg>수온 <span class="role">· 해양열파</span></p><div class="big" id="mhw-big"></div><h3 id="mhw-h"></h3><p id="mhw-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> NOAA OISST 위성 수온</span><span><b>기간</b> 1982–2023 (기준 1983–2012)</span><span id="mhw-n"></span><span><b>방법</b> 조사 지점마다 가장 가까운 위성 칸</span></div>
+        </div>
+        <div class="chart" id="c-mhw"></div>
+      </article>
+      <article class="plate-box detail" id="s-mhwcal" aria-labelledby="mhwcal-h">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 15.2V5a2.5 2.5 0 0 1 5 0v10.2a4.6 4.6 0 1 1-5 0Z" fill="#FFFFFF" style="stroke:var(--ink-2)" stroke-width="1.6"/><rect x="11" y="7.5" width="2" height="9" rx="1" style="fill:var(--warm)"/><circle cx="12" cy="18.8" r="2.9" style="fill:var(--warm)"/></svg>수온 <span class="role">· 열파 달력</span></p><div class="big" id="mhwcal-big"></div><h3 id="mhwcal-h"></h3><p id="mhwcal-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> NOAA OISST 위성 수온</span><span><b>기간</b> 1982–2023 (기준 1983–2012)</span><span id="mhwcal-n"></span><span><b>방법</b> 칸 색은 그날 열파였던 위성 칸의 비율</span></div>
+        </div>
+        <div class="chart tall" id="c-mhwcal"></div>
+      </article>
+      <article class="plate-box detail" id="s-water" aria-labelledby="p4-h" tabindex="-1">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5V8" fill="none" style="stroke:var(--ink-2)" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15" r="7" fill="#FFFFFF" style="stroke:var(--ink)" stroke-width="1.4"/><path d="M12 15V8a7 7 0 0 1 7 7Z" style="fill:var(--ink)"/><path d="M12 15v7a7 7 0 0 1-7-7Z" style="fill:var(--ink)"/></svg>수질 <span class="role">· 원인 후보</span></p><div class="big" id="p4-big"></div><h3 id="p4-h"></h3><p id="p4-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> KODC 투명도 · 해양환경측정망</span><span><b>기간</b> 1962–2025 · 1997–2025</span><span id="p4-n"></span></div>
+        </div>
+        <div class="chart" id="c-water"></div>
+      </article>
+      <header class="chapter" id="ch-algae"><h2>해조는 줄었는가</h2><p>해마다 조사한 지점이 달라서 같은 지점끼리 비교한다.</p></header>
+      <article class="plate-box detail bc" id="s-kelp" aria-labelledby="kelp-h">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22.5C12.4 17 11.2 11 12 3" fill="none" style="stroke:var(--brown)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 18C7.5 17.4 5 13.6 5.6 10.2 9 11 11.2 14 12 18Z" style="fill:var(--brown)"/><path d="M12 13.2C16.4 12.6 18.8 9 18.2 5.6 14.8 6.4 12.6 9.4 12 13.2Z" style="fill:var(--red)"/><path d="M12 8.2C9.4 7.6 8 5 8.6 2.4 10.8 3 12 5.2 12 8.2Z" style="fill:var(--green)"/><path d="M4.5 22.5h15" style="stroke:var(--rock)" stroke-width="1.6" stroke-linecap="round"/></svg>해조 <span class="role">· 같은 지점의 감태류</span></p><div class="big" id="kelp-big"></div><h3 id="kelp-h"></h3><p id="kelp-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> 종합조사 해조 (정량 조사)</span><span><b>기간</b> 2015–2023</span><span id="kelp-n"></span></div>
+        </div>
+        <div class="chart tall" id="c-kelp"></div>
+      </article>
+      <article class="plate-box detail bc" id="s-pair" aria-labelledby="pair-h" tabindex="-1">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22.5C12.4 17 11.2 11 12 3" fill="none" style="stroke:var(--brown)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 18C7.5 17.4 5 13.6 5.6 10.2 9 11 11.2 14 12 18Z" style="fill:var(--brown)"/><path d="M12 13.2C16.4 12.6 18.8 9 18.2 5.6 14.8 6.4 12.6 9.4 12 13.2Z" style="fill:var(--red)"/><path d="M12 8.2C9.4 7.6 8 5 8.6 2.4 10.8 3 12 5.2 12 8.2Z" style="fill:var(--green)"/><path d="M4.5 22.5h15" style="stroke:var(--rock)" stroke-width="1.6" stroke-linecap="round"/></svg>해조 <span class="role">· 같은 지점의 해조 양</span></p><div class="big" id="pair-big"></div><h3 id="pair-h"></h3><p id="pair-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> 종합조사 해조 (정량 조사)</span><span><b>기간</b> 2015–2023</span><span id="pair-n"></span><span><b>방법</b> 4년 이상 떨어진 첫·마지막 조사, 같은 계절</span></div>
+        </div>
+        <div class="chart" id="c-pair"></div>
+      </article>
+      <article class="plate-box detail bc" id="s-cti" aria-labelledby="cti-h">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22.5C12.4 17 11.2 11 12 3" fill="none" style="stroke:var(--brown)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 18C7.5 17.4 5 13.6 5.6 10.2 9 11 11.2 14 12 18Z" style="fill:var(--brown)"/><path d="M12 13.2C16.4 12.6 18.8 9 18.2 5.6 14.8 6.4 12.6 9.4 12 13.2Z" style="fill:var(--red)"/><path d="M12 8.2C9.4 7.6 8 5 8.6 2.4 10.8 3 12 5.2 12 8.2Z" style="fill:var(--green)"/><path d="M4.5 22.5h15" style="stroke:var(--rock)" stroke-width="1.6" stroke-linecap="round"/></svg>해조 <span class="role">· 따뜻한 곳의 종</span></p><div class="big" id="cti-big"></div><h3 id="cti-h"></h3><p id="cti-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> 종합조사 해조 · NOAA OISST</span><span><b>기간</b> 2015–2023</span><span><b>n</b> 조사 지점 36곳 · 지점·계절 71개</span><span><b>방법</b> 군집 수온 지수(Devictor 외 2008)</span></div>
+        </div>
+        <div class="chart" id="c-cti"></div>
+      </article>
+      <header class="chapter" id="ch-cause"><h2>해조가 적은 곳은 어떤 곳인가</h2><p>해조를 뜯어 먹는 성게가 많은 조사에서 해조가 적었는지 본다.</p></header>
+      <article class="plate-box detail bc" id="s-udist" aria-labelledby="udist-h">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.0 13.0L22.0 13.0M16.5 15.2L21.0 17.3M15.1 16.9L18.2 20.8M13.1 17.9L14.2 22.7M10.9 17.9L9.8 22.7M8.9 16.9L5.8 20.8M7.5 15.2L3.0 17.3M7.0 13.0L2.0 13.0M7.5 10.8L3.0 8.7M8.9 9.1L5.8 5.2M10.9 8.1L9.8 3.3M13.1 8.1L14.2 3.3M15.1 9.1L18.2 5.2M16.5 10.8L21.0 8.7" fill="none" style="stroke:var(--urchin)" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="13" r="5.6" style="fill:var(--urchin)"/></svg>성게 <span class="role">· 어디에 많은가</span></p><div class="big" id="udist-big"></div><h3 id="udist-h"></h3><p id="udist-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> 종합조사 무척추동물</span><span><b>기간</b> 2015·2017–2023</span><span><b>n</b> 조사 283건</span><span><b>방법</b> 성게 4종의 수심 평균 밀도</span></div>
+        </div>
+        <div class="chart" id="c-udist"></div>
+      </article>
+      <article class="plate-box detail bc" id="s-ubox" aria-labelledby="ubox-h" tabindex="-1">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.0 13.0L22.0 13.0M16.5 15.2L21.0 17.3M15.1 16.9L18.2 20.8M13.1 17.9L14.2 22.7M10.9 17.9L9.8 22.7M8.9 16.9L5.8 20.8M7.5 15.2L3.0 17.3M7.0 13.0L2.0 13.0M7.5 10.8L3.0 8.7M8.9 9.1L5.8 5.2M10.9 8.1L9.8 3.3M13.1 8.1L14.2 3.3M15.1 9.1L18.2 5.2M16.5 10.8L21.0 8.7" fill="none" style="stroke:var(--urchin)" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="13" r="5.6" style="fill:var(--urchin)"/></svg>성게 <span class="role">· 성게가 많은 조사의 해조</span></p><div class="big" id="ubox-big"></div><h3 id="ubox-h"></h3><p id="ubox-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> 종합조사 무척추동물 × 해조</span><span><b>기간</b> 2015·2017–2023</span><span><b>n</b> 같은 지점·같은 날 275건</span></div>
+        </div>
+        <div class="chart" id="c-ubox"></div>
+      </article>
+      <header class="chapter" id="ch-loss"><h2>해조가 적으면 무엇을 잃는가</h2><p>해조가 바위의 20% 미만인 조사를 '해조가 적은 조사'로 보고 나머지와 비교한다.</p></header>
+      <article class="plate-box detail bc" id="s-benthos" aria-labelledby="benthos-h" tabindex="-1">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12.6" r="8.6" fill="#FFFFFF" style="stroke:var(--ink-2)" stroke-width="1.6"/><path d="M11.4 12.6a1.8 1.8 0 0 1 3.6 0 3.6 3.6 0 0 1-7.2 0 5.4 5.4 0 0 1 10.8 0" fill="none" style="stroke:var(--brown)" stroke-width="1.6" stroke-linecap="round"/></svg>잃는 것 <span class="role">· 소라·전복·해삼</span></p><div class="big" id="benthos-big"></div><h3 id="benthos-h"></h3><p id="benthos-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> 종합조사 무척추동물 × 해조</span><span><b>기간</b> 2017–2023</span><span><b>n</b> 같은 지점·같은 날 260건 · 지점 40곳</span><span><b>방법</b> 소라·북방전복·돌기해삼</span></div>
+        </div>
+        <div class="chart" id="c-benthos"></div>
+      </article>
+      <article class="plate-box detail bc" id="s-carbon" aria-labelledby="carbon-h">
+        <div class="detail-text">
+          <div class="claim" tabindex="0"><p class="name"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12.6" r="8.6" fill="#FFFFFF" style="stroke:var(--ink-2)" stroke-width="1.6"/><path d="M11.4 12.6a1.8 1.8 0 0 1 3.6 0 3.6 3.6 0 0 1-7.2 0 5.4 5.4 0 0 1 10.8 0" fill="none" style="stroke:var(--brown)" stroke-width="1.6" stroke-linecap="round"/></svg>잃는 것 <span class="role">· 해조가 담은 탄소</span></p><div class="big" id="carbon-big"></div><h3 id="carbon-h"></h3><p id="carbon-p"></p></div>
+          <div class="label-plate"><span><b>자료</b> 종합조사 해조 (마른 무게)</span><span><b>기간</b> 2017–2023</span><span><b>n</b> 조사 260건</span><span><b>방법</b> 마른 무게 × 탄소 0.27 (Atkinson·Smith 1983)</span></div>
+        </div>
+        <div class="chart" id="c-carbon"></div>
+      </article>
+    </div>
+  </main>
+  <div class="page-end">
+    <span class="status">자료 받은 날 2026-11-10·17</span>
+    <button class="source-btn" type="button" id="open-sources">자료 출처</button>
+  </div>
+  <footer class="seabed" aria-hidden="true"><svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" focusable="false"><g fill="#D0E2DF"><g transform="translate(40 0) scale(1 1)"><path d="M58 140 C52 104 70 84 58 56 C50 36 62 20 56 4 C67 20 73 38 67 58 C77 84 65 104 67 140 Z"/><path d="M38 140 C32 116 45 98 35 78 C29 66 35 56 31 44 C42 56 46 68 43 80 C51 98 43 118 47 140 Z"/><path d="M80 140 C84 118 97 104 91 88 C87 77 95 69 93 60 C102 70 104 81 99 91 C105 107 92 121 89 140 Z"/></g><g transform="translate(330 0) scale(0.8 1)"><path d="M58 140 C52 104 70 84 58 56 C50 36 62 20 56 4 C67 20 73 38 67 58 C77 84 65 104 67 140 Z"/><path d="M38 140 C32 116 45 98 35 78 C29 66 35 56 31 44 C42 56 46 68 43 80 C51 98 43 118 47 140 Z"/><path d="M80 140 C84 118 97 104 91 88 C87 77 95 69 93 60 C102 70 104 81 99 91 C105 107 92 121 89 140 Z"/></g><g transform="translate(690 0) scale(1.1 1)"><path d="M58 140 C52 104 70 84 58 56 C50 36 62 20 56 4 C67 20 73 38 67 58 C77 84 65 104 67 140 Z"/><path d="M38 140 C32 116 45 98 35 78 C29 66 35 56 31 44 C42 56 46 68 43 80 C51 98 43 118 47 140 Z"/><path d="M80 140 C84 118 97 104 91 88 C87 77 95 69 93 60 C102 70 104 81 99 91 C105 107 92 121 89 140 Z"/></g><g transform="translate(1010 0) scale(0.9 1)"><path d="M58 140 C52 104 70 84 58 56 C50 36 62 20 56 4 C67 20 73 38 67 58 C77 84 65 104 67 140 Z"/><path d="M38 140 C32 116 45 98 35 78 C29 66 35 56 31 44 C42 56 46 68 43 80 C51 98 43 118 47 140 Z"/><path d="M80 140 C84 118 97 104 91 88 C87 77 95 69 93 60 C102 70 104 81 99 91 C105 107 92 121 89 140 Z"/></g></g><g fill="#D0E2DF" stroke="#D0E2DF" stroke-width="2.4" stroke-linecap="round"><circle cx="240" cy="128" r="9"/><line x1="248.0" y1="128.0" x2="256.0" y2="128.0"/><line x1="247.2" y1="131.5" x2="254.4" y2="134.9"/><line x1="245.0" y1="134.3" x2="250.0" y2="140.5"/><line x1="241.8" y1="135.8" x2="243.6" y2="143.6"/><line x1="238.2" y1="135.8" x2="236.4" y2="143.6"/><line x1="235.0" y1="134.3" x2="230.0" y2="140.5"/><line x1="232.8" y1="131.5" x2="225.6" y2="134.9"/><line x1="232.0" y1="128.0" x2="224.0" y2="128.0"/><line x1="232.8" y1="124.5" x2="225.6" y2="121.1"/><line x1="235.0" y1="121.7" x2="230.0" y2="115.5"/><line x1="238.2" y1="120.2" x2="236.4" y2="112.4"/><line x1="241.8" y1="120.2" x2="243.6" y2="112.4"/><line x1="245.0" y1="121.7" x2="250.0" y2="115.5"/><line x1="247.2" y1="124.5" x2="254.4" y2="121.1"/><circle cx="560" cy="128" r="9"/><line x1="568.0" y1="128.0" x2="576.0" y2="128.0"/><line x1="567.2" y1="131.5" x2="574.4" y2="134.9"/><line x1="565.0" y1="134.3" x2="570.0" y2="140.5"/><line x1="561.8" y1="135.8" x2="563.6" y2="143.6"/><line x1="558.2" y1="135.8" x2="556.4" y2="143.6"/><line x1="555.0" y1="134.3" x2="550.0" y2="140.5"/><line x1="552.8" y1="131.5" x2="545.6" y2="134.9"/><line x1="552.0" y1="128.0" x2="544.0" y2="128.0"/><line x1="552.8" y1="124.5" x2="545.6" y2="121.1"/><line x1="555.0" y1="121.7" x2="550.0" y2="115.5"/><line x1="558.2" y1="120.2" x2="556.4" y2="112.4"/><line x1="561.8" y1="120.2" x2="563.6" y2="112.4"/><line x1="565.0" y1="121.7" x2="570.0" y2="115.5"/><line x1="567.2" y1="124.5" x2="574.4" y2="121.1"/><circle cx="905" cy="128" r="9"/><line x1="913.0" y1="128.0" x2="921.0" y2="128.0"/><line x1="912.2" y1="131.5" x2="919.4" y2="134.9"/><line x1="910.0" y1="134.3" x2="915.0" y2="140.5"/><line x1="906.8" y1="135.8" x2="908.6" y2="143.6"/><line x1="903.2" y1="135.8" x2="901.4" y2="143.6"/><line x1="900.0" y1="134.3" x2="895.0" y2="140.5"/><line x1="897.8" y1="131.5" x2="890.6" y2="134.9"/><line x1="897.0" y1="128.0" x2="889.0" y2="128.0"/><line x1="897.8" y1="124.5" x2="890.6" y2="121.1"/><line x1="900.0" y1="121.7" x2="895.0" y2="115.5"/><line x1="903.2" y1="120.2" x2="901.4" y2="112.4"/><line x1="906.8" y1="120.2" x2="908.6" y2="112.4"/><line x1="910.0" y1="121.7" x2="915.0" y2="115.5"/><line x1="912.2" y1="124.5" x2="919.4" y2="121.1"/><circle cx="1150" cy="128" r="9"/><line x1="1158.0" y1="128.0" x2="1166.0" y2="128.0"/><line x1="1157.2" y1="131.5" x2="1164.4" y2="134.9"/><line x1="1155.0" y1="134.3" x2="1160.0" y2="140.5"/><line x1="1151.8" y1="135.8" x2="1153.6" y2="143.6"/><line x1="1148.2" y1="135.8" x2="1146.4" y2="143.6"/><line x1="1145.0" y1="134.3" x2="1140.0" y2="140.5"/><line x1="1142.8" y1="131.5" x2="1135.6" y2="134.9"/><line x1="1142.0" y1="128.0" x2="1134.0" y2="128.0"/><line x1="1142.8" y1="124.5" x2="1135.6" y2="121.1"/><line x1="1145.0" y1="121.7" x2="1140.0" y2="115.5"/><line x1="1148.2" y1="120.2" x2="1146.4" y2="112.4"/><line x1="1151.8" y1="120.2" x2="1153.6" y2="112.4"/><line x1="1155.0" y1="121.7" x2="1160.0" y2="115.5"/><line x1="1157.2" y1="124.5" x2="1164.4" y2="121.1"/></g></svg></footer>
+</div>
+
+<dialog id="sources" aria-labelledby="sources-title">
+  <div class="dialog-head"><h2 id="sources-title">자료 출처</h2><button class="close" type="button" id="close-sources">닫기</button></div>
+  <ul>
+    <li><span>수온·투명도</span><a href="https://www.nifs.go.kr/kodc/observe/line/data" target="_blank" rel="noopener noreferrer">국립수산과학원 한국해양자료센터(KODC) 정선해양조사자료</a></li>
+    <li><span>해조류</span><a href="https://www.data.go.kr/data/15143976/openapi.do" target="_blank" rel="noopener noreferrer">해양수산부 국가해양생태계종합조사 해조해초류</a></li>
+    <li><span>성게</span><a href="https://www.data.go.kr/data/15143964/openapi.do" target="_blank" rel="noopener noreferrer">해양수산부 국가해양생태계종합조사 무척추동물</a></li>
+    <li><span>조사 지점</span><a href="https://www.data.go.kr/data/15143983/openapi.do" target="_blank" rel="noopener noreferrer">해양수산부 국가해양생태계종합조사 조사지점</a></li>
+    <li><span>수질</span><a href="https://www.data.go.kr/data/15059973/openapi.do" target="_blank" rel="noopener noreferrer">해양환경공단 해양환경측정망 관측서비스</a></li>
+    <li><span>위성 수온</span><a href="https://www.ncei.noaa.gov/products/optimum-interpolation-sst" target="_blank" rel="noopener noreferrer">NOAA(미국 해양대기청) OISST v2.1 일별 해수면 수온 (0.25°)</a></li>
+    <li><span>수심선</span><a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/" target="_blank" rel="noopener noreferrer">Natural Earth 10m 수심 200·1000·2000 m (공공 영역)</a></li>
+    <li><span>이웃 나라 땅</span><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/" target="_blank" rel="noopener noreferrer">Natural Earth 10m 국가 경계, 한국 관점판 5.1.1 (공공 영역)</a></li>
+    <li><span>지도</span><a href="https://github.com/southkorea/southkorea-maps/tree/master/kostat/2013" target="_blank" rel="noopener noreferrer">통계청 2013 시도 경계 (southkorea-maps)</a></li>
+  </ul>
+  <p>자료는 2026년 11월 10일(수온·투명도, 해조류, 성게)과 17일(조사 지점, 수질)에 받았습니다. 물기둥의 빛 깊이는 먼바다 정선 관측의 투명도 중앙값이라 연안 암반의 실제 빛과 다를 수 있습니다.</p>
+  <p id="dlg-n"></p>
+</dialog>
+
+<script>
+@@include vendor/rock-libs.js
+</script>
+<script>
+@@include js/01-base.js
+@@include js/02-map.js
+@@include js/03-years.js
+@@include js/04-tank.js
+@@include js/05-panels.js
+@@include js/06-report-plates.js
+@@include js/07-main.js
+</script>
+</body>
+</html>
