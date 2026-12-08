@@ -1,0 +1,4 @@
+# 이미지에는 대시보드 HTML과 nginx 설정만 넣는다(보고서·발표 PDF는 넣지 않음)
+*
+!nginx.conf
+!index.html
